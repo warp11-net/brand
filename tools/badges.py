@@ -222,8 +222,11 @@ def button_dial(line2=PHONE, colour=SAND, fill_to=None):
 # Tape positions are in px at scroll 0. Each stop shows one part of the tape.
 WIN_Y, WIN_H = 5, 21          # the window between the bar rows
 TAPE_PILLS = 33               # top of the services row
-TAPE_PHONE = 59               # baseline of the phone line; the connect line is 10 px under it
-STOP_LOGO, STOP_PILLS, STOP_PHONE = 0, TAPE_PILLS - 11, TAPE_PHONE - 14
+TAPE_PHONE = 60               # baseline of the phone line (its own stop)
+TAPE_CONNECT = 78             # baseline of the connect line (its own stop)
+# A text line is centred in the window when its baseline is at y = 20.
+STOP_LOGO, STOP_PILLS = 0, TAPE_PILLS - 11
+STOP_PHONE, STOP_CONNECT = TAPE_PHONE - 20, TAPE_CONNECT - 20
 
 
 def tape_frame(scroll, connect="CONNECTING", fill_to=None):
@@ -232,7 +235,7 @@ def tape_frame(scroll, connect="CONNECTING", fill_to=None):
     `connect` is the text of the last line. `fill_to` clips the bottom bar row (the connect progress).
     """
     tape = "\n".join([logo_row(6), pills_row(TAPE_PILLS), line_row(TAPE_PHONE, PHONE, SAND),
-                      line_row(TAPE_PHONE + 10, connect, PERIWINKLE)])
+                      line_row(TAPE_CONNECT, connect, PERIWINKLE)])
     return (f'<defs><clipPath id="win"><rect x="0" y="{WIN_Y}" width="{BW}" height="{WIN_H}"/></clipPath></defs>\n'
             f'{frame_bars(fill_to)}\n<g clip-path="url(#win)"><g transform="translate(0 {-scroll})">\n'
             f'{tape}\n</g></g>')
@@ -249,17 +252,18 @@ def gif_frames():
     """Returns the frames of the animated button.
 
     Sequence: the logo; scroll up to the DIAL-UP, TELNET and SSH pills; scroll up to the phone
-    number and the connect line; then the bottom bars fill while it connects. The GIF loops.
+    number; scroll up to the connect line, where the bottom bars fill while it connects. The GIF loops.
     """
     f = [("00-logo", tape_frame(STOP_LOGO), 2400)]
     f += scroll_frames("01-up", STOP_LOGO, STOP_PILLS)
     f.append(("02-pills", tape_frame(STOP_PILLS), 1800))
     f += scroll_frames("03-up", STOP_PILLS, STOP_PHONE)
-    f.append(("04-phone", tape_frame(STOP_PHONE), 1000))
+    f.append(("04-phone", tape_frame(STOP_PHONE), 2200))
+    f += scroll_frames("05-up", STOP_PHONE, STOP_CONNECT)
     for i in range(8):
-        f.append((f"05-shake-{i}", tape_frame(STOP_PHONE, "CONNECTING" + "." * (i % 4),
+        f.append((f"06-shake-{i}", tape_frame(STOP_CONNECT, "CONNECTING" + "." * (i % 4),
                                               fill_to=2 + round(84 * (i + 1) / 8)), 160))
-    f.append(("06-connect", tape_frame(STOP_PHONE, "CONNECT 33600", fill_to=86), 2200))
+    f.append(("07-connect", tape_frame(STOP_CONNECT, "CONNECT 33600", fill_to=86), 2200))
     return f
 
 

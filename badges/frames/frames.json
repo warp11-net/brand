@@ -88,55 +88,79 @@
   "ms": 40
  },
  {
-  "svg": "frames/03-up-09.svg",
-  "ms": 40
- },
- {
-  "svg": "frames/03-up-10.svg",
-  "ms": 40
- },
- {
-  "svg": "frames/03-up-11.svg",
-  "ms": 40
- },
- {
   "svg": "frames/04-phone.svg",
-  "ms": 1000
+  "ms": 2200
  },
  {
-  "svg": "frames/05-shake-0.svg",
+  "svg": "frames/05-up-00.svg",
+  "ms": 40
+ },
+ {
+  "svg": "frames/05-up-01.svg",
+  "ms": 40
+ },
+ {
+  "svg": "frames/05-up-02.svg",
+  "ms": 40
+ },
+ {
+  "svg": "frames/05-up-03.svg",
+  "ms": 40
+ },
+ {
+  "svg": "frames/05-up-04.svg",
+  "ms": 40
+ },
+ {
+  "svg": "frames/05-up-05.svg",
+  "ms": 40
+ },
+ {
+  "svg": "frames/05-up-06.svg",
+  "ms": 40
+ },
+ {
+  "svg": "frames/05-up-07.svg",
+  "ms": 40
+ },
+ {
+  "svg": "frames/05-up-08.svg",
+  "ms": 40
+ },
+ {
+  "svg": "frames/06-shake-0.svg",
   "ms": 160
  },
  {
-  "svg": "frames/05-shake-1.svg",
+  "svg": "frames/06-shake-1.svg",
   "ms": 160
  },
  {
-  "svg": "frames/05-shake-2.svg",
+  "svg": "frames/06-shake-2.svg",
   "ms": 160
  },
  {
-  "svg": "frames/05-shake-3.svg",
+  "svg": "frames/06-shake-3.svg",
   "ms": 160
  },
  {
-  "svg": "frames/05-shake-4.svg",
+  "svg": "frames/06-shake-4.svg",
   "ms": 160
  },
  {
-  "svg": "frames/05-shake-5.svg",
+  "svg": "frames/06-shake-5.svg",
   "ms": 160
  },
  {
-  "svg": "frames/05-shake-6.svg",
+  "svg": "frames/06-shake-6.svg",
   "ms": 160
  },
  {
-  "svg": "frames/05-shake-7.svg",
+  "svg": "frames/06-shake-7.svg",
   "ms": 160
  },
  {
-  "svg": "frames/06-connect.svg",
+  "svg": "frames/07-connect.svg",
   "ms": 2200
  }
 ]
