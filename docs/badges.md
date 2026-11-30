@@ -68,7 +68,7 @@ The animation has four stops. Each stop shows only one row:
 
 1. The logo. It stays for 2.4 seconds.
 2. The pills. The tape moves up 2 px in each frame to this stop. It stays for 1.8 seconds.
-3. The phone number. It stays for 2.2 seconds.
+3. The phone number, in larger text (10 px capitals). It stays for 2.2 seconds.
 4. The connect line. It shows CONNECTING while the bottom bar row fills. Then it shows CONNECT 33600 for 2.2 seconds.
 
 To change the timing, change `gif_frames()` in `tools/badges.py`.

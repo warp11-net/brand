@@ -199,13 +199,13 @@ def pills_row(y):
         block(64, y, 22, h, SKY, right=True), text(81, y + h - 2, 6, "SSH", SPACE, "end")])
 
 
-def line_row(baseline, s, colour):
-    """Returns one centred line of 8 px capitals on the whole-pixel `baseline`, fitted to 82 px."""
+def line_row(baseline, s, colour, cap=8, max_w=82):
+    """Returns one centred line of `cap` px capitals on the whole-pixel `baseline`, fitted to `max_w` px."""
     # whole-pixel capitals on a whole-pixel baseline keep the small text crisp
     ls = 0.08
-    while text_width(s, 8, ls) > 82:
+    while text_width(s, cap, ls) > max_w:
         ls -= 0.01
-    return text(44, baseline, 8, s, colour, "middle", ls=ls)
+    return text(44, baseline, cap, s, colour, "middle", ls=ls)
 
 
 def button_logo():
@@ -223,10 +223,11 @@ def button_dial(line2=PHONE, colour=SAND, fill_to=None):
 WIN_Y, WIN_H = 5, 21          # the window between the bar rows
 TAPE_PILLS = 33               # top of the services row
 TAPE_PHONE = 60               # baseline of the phone line (its own stop)
+PHONE_CAP = 10                # the phone line is larger on its own stop, so it is easy to read
 TAPE_CONNECT = 78             # baseline of the connect line (its own stop)
-# A text line is centred in the window when its baseline is at y = 20.
+# An 8 px line is centred in the window when its baseline is at y = 20, a 10 px line at y = 21.
 STOP_LOGO, STOP_PILLS = 0, TAPE_PILLS - 11
-STOP_PHONE, STOP_CONNECT = TAPE_PHONE - 20, TAPE_CONNECT - 20
+STOP_PHONE, STOP_CONNECT = TAPE_PHONE - 21, TAPE_CONNECT - 20
 
 
 def tape_frame(scroll, connect="CONNECTING", fill_to=None):
@@ -234,7 +235,7 @@ def tape_frame(scroll, connect="CONNECTING", fill_to=None):
 
     `connect` is the text of the last line. `fill_to` clips the bottom bar row (the connect progress).
     """
-    tape = "\n".join([logo_row(6), pills_row(TAPE_PILLS), line_row(TAPE_PHONE, PHONE, SAND),
+    tape = "\n".join([logo_row(6), pills_row(TAPE_PILLS), line_row(TAPE_PHONE, PHONE, SAND, PHONE_CAP, 84),
                       line_row(TAPE_CONNECT, connect, PERIWINKLE)])
     return (f'<defs><clipPath id="win"><rect x="0" y="{WIN_Y}" width="{BW}" height="{WIN_H}"/></clipPath></defs>\n'
             f'{frame_bars(fill_to)}\n<g clip-path="url(#win)"><g transform="translate(0 {-scroll})">\n'
