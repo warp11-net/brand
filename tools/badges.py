@@ -199,13 +199,18 @@ def pills_row(y):
         block(64, y, 22, h, SKY, right=True), text(81, y + h - 2, 6, "SSH", SPACE, "end")])
 
 
-def line_row(baseline, s, colour, cap=8, max_w=82):
-    """Returns one centred line of `cap` px capitals on the whole-pixel `baseline`, fitted to `max_w` px."""
+def line_row(baseline, s, colour, cap=8, max_w=82, layout=None):
+    """Returns one centred line of `cap` px capitals on the whole-pixel `baseline`, fitted to `max_w` px.
+
+    `layout` is the text used to fit and centre the line. Give the longest form of a changing
+    line (for example "CONNECTING...") so that the line does not move when the dots change.
+    """
+    layout = layout or s
     # whole-pixel capitals on a whole-pixel baseline keep the small text crisp
     ls = 0.08
-    while text_width(s, cap, ls) > max_w:
+    while text_width(layout, cap, ls) > max_w:
         ls -= 0.01
-    return text(44, baseline, cap, s, colour, "middle", ls=ls)
+    return text(44 - text_width(layout, cap, ls) / 2, baseline, cap, s, colour, "start", ls=ls)
 
 
 def button_logo():
@@ -223,20 +228,24 @@ def button_dial(line2=PHONE, colour=SAND, fill_to=None):
 WIN_Y, WIN_H = 5, 21          # the window between the bar rows
 TAPE_PILLS = 33               # top of the services row
 TAPE_PHONE = 60               # baseline of the phone line (its own stop)
-PHONE_CAP = 10                # the phone line is larger on its own stop, so it is easy to read
 TAPE_CONNECT = 78             # baseline of the connect line (its own stop)
-# An 8 px line is centred in the window when its baseline is at y = 20, a 10 px line at y = 21.
+TAPE_LOOP = 86                # top of a second logo row; scrolling to it returns to the first frame
+LINE_CAP = 10                 # the phone and connect lines are large on their own stops, so they are easy to read
+# A 10 px line is centred in the window when its baseline is at y = 21.
 STOP_LOGO, STOP_PILLS = 0, TAPE_PILLS - 11
-STOP_PHONE, STOP_CONNECT = TAPE_PHONE - 21, TAPE_CONNECT - 20
+STOP_PHONE, STOP_CONNECT, STOP_LOOP = TAPE_PHONE - 21, TAPE_CONNECT - 21, TAPE_LOOP - 6
 
 
 def tape_frame(scroll, connect="CONNECTING", fill_to=None):
     """Returns the body of one animated frame: the tape scrolled up by `scroll` px, in the window.
 
-    `connect` is the text of the last line. `fill_to` clips the bottom bar row (the connect progress).
+    `connect` is the text of the connect line. `fill_to` clips the bottom bar row (the connect progress).
     """
-    tape = "\n".join([logo_row(6), pills_row(TAPE_PILLS), line_row(TAPE_PHONE, PHONE, SAND, PHONE_CAP, 84),
-                      line_row(TAPE_CONNECT, connect, PERIWINKLE)])
+    layout = "CONNECTING..." if connect.startswith("CONNECTING") else None
+    tape = "\n".join([logo_row(6), pills_row(TAPE_PILLS),
+                      line_row(TAPE_PHONE, PHONE, SAND, LINE_CAP, 84),
+                      line_row(TAPE_CONNECT, connect, PERIWINKLE, LINE_CAP, 84, layout),
+                      logo_row(TAPE_LOOP)])
     return (f'<defs><clipPath id="win"><rect x="0" y="{WIN_Y}" width="{BW}" height="{WIN_H}"/></clipPath></defs>\n'
             f'{frame_bars(fill_to)}\n<g clip-path="url(#win)"><g transform="translate(0 {-scroll})">\n'
             f'{tape}\n</g></g>')
@@ -253,7 +262,8 @@ def gif_frames():
     """Returns the frames of the animated button.
 
     Sequence: the logo; scroll up to the DIAL-UP, TELNET and SSH pills; scroll up to the phone
-    number; scroll up to the connect line, where the bottom bars fill while it connects. The GIF loops.
+    number; scroll up to the connect line, where the bottom bars fill while it connects; then
+    scroll up to the second logo row, which looks the same as the first frame, so the loop is seamless.
     """
     f = [("00-logo", tape_frame(STOP_LOGO), 2400)]
     f += scroll_frames("01-up", STOP_LOGO, STOP_PILLS)
@@ -265,6 +275,8 @@ def gif_frames():
         f.append((f"06-shake-{i}", tape_frame(STOP_CONNECT, "CONNECTING" + "." * (i % 4),
                                               fill_to=2 + round(84 * (i + 1) / 8)), 160))
     f.append(("07-connect", tape_frame(STOP_CONNECT, "CONNECT 33600", fill_to=86), 2200))
+    # the last scroll stops one step short: the first frame is the end position
+    f += scroll_frames("08-loop", STOP_CONNECT, STOP_LOOP, "CONNECT 33600")[:-1]
     return f
 
 

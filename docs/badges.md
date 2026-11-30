@@ -18,7 +18,7 @@ All output files are in the `badges/` folder.
 | `svg/button-88x31.svg`, `png/button-88x31.png` | The 88x31 button with the primary logo. |
 | `svg/button-88x31-dial.svg`, `png/button-88x31-dial.png` | The 88x31 button with the services and the phone line. |
 | `png/button-88x31*@2x.png` | The buttons at 176x62, for high-density screens. Show them at 88x31. |
-| `gif/button-88x31.gif` | The animated button. It starts with the logo. The content then moves up to show the DIAL-UP, TELNET and SSH pills. It moves up again to show the phone number. It moves up a third time to show the connect message. The bottom bars fill while it connects. It loops. |
+| `gif/button-88x31.gif` | The animated button. It starts with the logo. The content then moves up to show the DIAL-UP, TELNET and SSH pills. It moves up again to show the phone number. It moves up a third time to show the connect message. The bottom bars fill while it connects. Then the logo moves up into view again, so the loop has no jump. |
 | `frames/` | The source frames of the animated button. Do not use them directly. |
 | `SNIPPETS.md` | Markdown and HTML lines to copy. It includes shields.io badges. |
 
@@ -62,17 +62,19 @@ The Antonio fonts are in `fonts/`.
 ## How the animated button works
 
 The animated button is a tape that moves up in a window between the two bar rows.
-The tape has four rows, from top to bottom: the logo, the pills, the phone number and the connect line.
+The tape has five rows, from top to bottom: the logo, the pills, the phone number, the connect line and a second logo.
 
 The animation has four stops. Each stop shows only one row:
 
 1. The logo. It stays for 2.4 seconds.
 2. The pills. The tape moves up 2 px in each frame to this stop. It stays for 1.8 seconds.
 3. The phone number, in larger text (10 px capitals). It stays for 2.2 seconds.
-4. The connect line. It shows CONNECTING while the bottom bar row fills. Then it shows CONNECT 33600 for 2.2 seconds.
+4. The connect line, also in 10 px capitals. It shows CONNECTING while the bottom bar row fills. Then it shows CONNECT 33600 for 2.2 seconds.
+
+After the last stop, the tape moves up to the second logo. The second logo is at the same position as the first logo in the first frame. Thus the GIF starts again with no jump.
 
 To change the timing, change `gif_frames()` in `tools/badges.py`.
-To change the tape positions, change `TAPE_PILLS`, `TAPE_PHONE` and `TAPE_CONNECT`. Make sure that no part of a different row shows at a stop.
+To change the tape positions, change `TAPE_PILLS`, `TAPE_PHONE`, `TAPE_CONNECT` and `TAPE_LOOP`. Make sure that no part of a different row shows at a stop.
 
 ## How to add a badge
 

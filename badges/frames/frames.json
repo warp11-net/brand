@@ -128,10 +128,6 @@
   "ms": 40
  },
  {
-  "svg": "frames/05-up-09.svg",
-  "ms": 40
- },
- {
   "svg": "frames/06-shake-0.svg",
   "ms": 160
  },
@@ -166,5 +162,49 @@
  {
   "svg": "frames/07-connect.svg",
   "ms": 2200
+ },
+ {
+  "svg": "frames/08-loop-00.svg",
+  "ms": 40
+ },
+ {
+  "svg": "frames/08-loop-01.svg",
+  "ms": 40
+ },
+ {
+  "svg": "frames/08-loop-02.svg",
+  "ms": 40
+ },
+ {
+  "svg": "frames/08-loop-03.svg",
+  "ms": 40
+ },
+ {
+  "svg": "frames/08-loop-04.svg",
+  "ms": 40
+ },
+ {
+  "svg": "frames/08-loop-05.svg",
+  "ms": 40
+ },
+ {
+  "svg": "frames/08-loop-06.svg",
+  "ms": 40
+ },
+ {
+  "svg": "frames/08-loop-07.svg",
+  "ms": 40
+ },
+ {
+  "svg": "frames/08-loop-08.svg",
+  "ms": 40
+ },
+ {
+  "svg": "frames/08-loop-09.svg",
+  "ms": 40
+ },
+ {
+  "svg": "frames/08-loop-10.svg",
+  "ms": 40
  }
 ]
