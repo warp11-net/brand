@@ -12,13 +12,16 @@ All output files are in the `badges/` folder.
 | `svg/badge-warp11.svg` | The main badge: WARP, 11, .NET. Use it in a README. |
 | `svg/badge-powered-by-dmodem.svg` | Use it in a project that runs on the D-Modem stack. |
 | `svg/badge-dial-in.svg` | Shows the main phone line, +1-858-3EX-WARP. |
+| `svg/badge-dial-in-backup.svg` | Shows the backup phone line, +1-424-HEY-WARP. |
 | `svg/badge-telnet.svg` | Shows the telnet address. |
 | `svg/badge-node-online.svg` | A status badge for node 01. |
 | `png/badge-*.png`, `png/badge-*@2x.png` | The same badges as PNG, for sites that do not show SVG. |
 | `svg/button-88x31.svg`, `png/button-88x31.png` | The 88x31 button with the primary logo. |
 | `svg/button-88x31-dial.svg`, `png/button-88x31-dial.png` | The 88x31 button with the services and the phone line. |
+| `svg/button-88x31-dial-backup.svg`, `png/button-88x31-dial-backup.png` | The same, with the backup phone line. |
 | `png/button-88x31*@2x.png` | The buttons at 176x62, for high-density screens. Show them at 88x31. |
-| `gif/button-88x31.gif` | The animated button. It starts with the logo. The content then moves up to show the DIAL-UP, TELNET and SSH pills. It moves up again to show the phone number. It moves up a third time to show the connect message. The bottom bars fill while it connects. Then the logo moves up into view again, so the loop has no jump. |
+| `gif/button-88x31.gif` | The animated button. It starts with the logo. The content then moves up to show the DIAL-UP, TELNET and SSH pills. It moves up again to show the phone number. It moves up a third time to show the connect message. The bottom bars fill while it connects. Then the logo moves up into view again, so the loop has no jump. It shows the main line, +1-858-3EX-WARP. |
+| `gif/button-88x31-backup.gif` | The same animated button, with the backup line, +1-424-HEY-WARP. |
 | `frames/` | The source frames of the animated button. Do not use them directly. |
 | `SNIPPETS.md` | Markdown and HTML lines to copy. It includes shields.io badges. |
 
@@ -74,6 +77,7 @@ The animation has four stops. Each stop shows only one row:
 After the last stop, the tape moves up to the second logo. The second logo is at the same position as the first logo in the first frame. Thus the GIF starts again with no jump.
 
 To change the timing, change `gif_frames()` in `tools/badges.py`.
+To add an animated button with a different phone number, add a line to the `GIFS` table.
 To change the tape positions, change `TAPE_PILLS`, `TAPE_PHONE`, `TAPE_CONNECT` and `TAPE_LOOP`. Make sure that no part of a different row shows at a stop.
 
 ## How to add a badge

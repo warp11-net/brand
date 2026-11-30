@@ -1,5 +1,5 @@
 // warp11.net brand: renders badges/svg/*.svg to badges/png/ (1x and @2x),
-// and badges/frames/*.svg to the animated button badges/gif/button-88x31.gif.
+// and the frames in badges/frames/ to the animated buttons in badges/gif/.
 // Run `python3 tools/badges.py` first. Needs Playwright with Chromium, and Python with Pillow.
 const { chromium } = require('playwright');
 const { execFileSync } = require('child_process');
@@ -31,8 +31,8 @@ async function main() {
     await shot(browser, svg, 1, `${base}.png`);
     await shot(browser, svg, 2, `${base}@2x.png`);
   }
-  const frames = JSON.parse(fs.readFileSync(path.join(out, 'frames', 'frames.json'), 'utf8'));
-  for (const fr of frames) {
+  const gifs = JSON.parse(fs.readFileSync(path.join(out, 'frames', 'frames.json'), 'utf8'));
+  for (const fr of Object.values(gifs).flat()) {
     const svg = fs.readFileSync(path.join(out, fr.svg), 'utf8');
     await shot(browser, svg, 1, path.join(out, fr.svg.replace('.svg', '.png')));
   }

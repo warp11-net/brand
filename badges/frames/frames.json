@@ -1,210 +1,422 @@
-[
- {
-  "svg": "frames/00-logo.svg",
-  "ms": 2400
- },
- {
-  "svg": "frames/01-up-00.svg",
-  "ms": 40
- },
- {
-  "svg": "frames/01-up-01.svg",
-  "ms": 40
- },
- {
-  "svg": "frames/01-up-02.svg",
-  "ms": 40
- },
- {
-  "svg": "frames/01-up-03.svg",
-  "ms": 40
- },
- {
-  "svg": "frames/01-up-04.svg",
-  "ms": 40
- },
- {
-  "svg": "frames/01-up-05.svg",
-  "ms": 40
- },
- {
-  "svg": "frames/01-up-06.svg",
-  "ms": 40
- },
- {
-  "svg": "frames/01-up-07.svg",
-  "ms": 40
- },
- {
-  "svg": "frames/01-up-08.svg",
-  "ms": 40
- },
- {
-  "svg": "frames/01-up-09.svg",
-  "ms": 40
- },
- {
-  "svg": "frames/01-up-10.svg",
-  "ms": 40
- },
- {
-  "svg": "frames/02-pills.svg",
-  "ms": 1800
- },
- {
-  "svg": "frames/03-up-00.svg",
-  "ms": 40
- },
- {
-  "svg": "frames/03-up-01.svg",
-  "ms": 40
- },
- {
-  "svg": "frames/03-up-02.svg",
-  "ms": 40
- },
- {
-  "svg": "frames/03-up-03.svg",
-  "ms": 40
- },
- {
-  "svg": "frames/03-up-04.svg",
-  "ms": 40
- },
- {
-  "svg": "frames/03-up-05.svg",
-  "ms": 40
- },
- {
-  "svg": "frames/03-up-06.svg",
-  "ms": 40
- },
- {
-  "svg": "frames/03-up-07.svg",
-  "ms": 40
- },
- {
-  "svg": "frames/03-up-08.svg",
-  "ms": 40
- },
- {
-  "svg": "frames/04-phone.svg",
-  "ms": 2200
- },
- {
-  "svg": "frames/05-up-00.svg",
-  "ms": 40
- },
- {
-  "svg": "frames/05-up-01.svg",
-  "ms": 40
- },
- {
-  "svg": "frames/05-up-02.svg",
-  "ms": 40
- },
- {
-  "svg": "frames/05-up-03.svg",
-  "ms": 40
- },
- {
-  "svg": "frames/05-up-04.svg",
-  "ms": 40
- },
- {
-  "svg": "frames/05-up-05.svg",
-  "ms": 40
- },
- {
-  "svg": "frames/05-up-06.svg",
-  "ms": 40
- },
- {
-  "svg": "frames/05-up-07.svg",
-  "ms": 40
- },
- {
-  "svg": "frames/05-up-08.svg",
-  "ms": 40
- },
- {
-  "svg": "frames/06-shake-0.svg",
-  "ms": 160
- },
- {
-  "svg": "frames/06-shake-1.svg",
-  "ms": 160
- },
- {
-  "svg": "frames/06-shake-2.svg",
-  "ms": 160
- },
- {
-  "svg": "frames/06-shake-3.svg",
-  "ms": 160
- },
- {
-  "svg": "frames/06-shake-4.svg",
-  "ms": 160
- },
- {
-  "svg": "frames/06-shake-5.svg",
-  "ms": 160
- },
- {
-  "svg": "frames/06-shake-6.svg",
-  "ms": 160
- },
- {
-  "svg": "frames/06-shake-7.svg",
-  "ms": 160
- },
- {
-  "svg": "frames/07-connect.svg",
-  "ms": 2200
- },
- {
-  "svg": "frames/08-loop-00.svg",
-  "ms": 40
- },
- {
-  "svg": "frames/08-loop-01.svg",
-  "ms": 40
- },
- {
-  "svg": "frames/08-loop-02.svg",
-  "ms": 40
- },
- {
-  "svg": "frames/08-loop-03.svg",
-  "ms": 40
- },
- {
-  "svg": "frames/08-loop-04.svg",
-  "ms": 40
- },
- {
-  "svg": "frames/08-loop-05.svg",
-  "ms": 40
- },
- {
-  "svg": "frames/08-loop-06.svg",
-  "ms": 40
- },
- {
-  "svg": "frames/08-loop-07.svg",
-  "ms": 40
- },
- {
-  "svg": "frames/08-loop-08.svg",
-  "ms": 40
- },
- {
-  "svg": "frames/08-loop-09.svg",
-  "ms": 40
- },
- {
-  "svg": "frames/08-loop-10.svg",
-  "ms": 40
- }
-]
+{
+ "button-88x31": [
+  {
+   "svg": "frames/button-88x31/00-logo.svg",
+   "ms": 2400
+  },
+  {
+   "svg": "frames/button-88x31/01-up-00.svg",
+   "ms": 40
+  },
+  {
+   "svg": "frames/button-88x31/01-up-01.svg",
+   "ms": 40
+  },
+  {
+   "svg": "frames/button-88x31/01-up-02.svg",
+   "ms": 40
+  },
+  {
+   "svg": "frames/button-88x31/01-up-03.svg",
+   "ms": 40
+  },
+  {
+   "svg": "frames/button-88x31/01-up-04.svg",
+   "ms": 40
+  },
+  {
+   "svg": "frames/button-88x31/01-up-05.svg",
+   "ms": 40
+  },
+  {
+   "svg": "frames/button-88x31/01-up-06.svg",
+   "ms": 40
+  },
+  {
+   "svg": "frames/button-88x31/01-up-07.svg",
+   "ms": 40
+  },
+  {
+   "svg": "frames/button-88x31/01-up-08.svg",
+   "ms": 40
+  },
+  {
+   "svg": "frames/button-88x31/01-up-09.svg",
+   "ms": 40
+  },
+  {
+   "svg": "frames/button-88x31/01-up-10.svg",
+   "ms": 40
+  },
+  {
+   "svg": "frames/button-88x31/02-pills.svg",
+   "ms": 1800
+  },
+  {
+   "svg": "frames/button-88x31/03-up-00.svg",
+   "ms": 40
+  },
+  {
+   "svg": "frames/button-88x31/03-up-01.svg",
+   "ms": 40
+  },
+  {
+   "svg": "frames/button-88x31/03-up-02.svg",
+   "ms": 40
+  },
+  {
+   "svg": "frames/button-88x31/03-up-03.svg",
+   "ms": 40
+  },
+  {
+   "svg": "frames/button-88x31/03-up-04.svg",
+   "ms": 40
+  },
+  {
+   "svg": "frames/button-88x31/03-up-05.svg",
+   "ms": 40
+  },
+  {
+   "svg": "frames/button-88x31/03-up-06.svg",
+   "ms": 40
+  },
+  {
+   "svg": "frames/button-88x31/03-up-07.svg",
+   "ms": 40
+  },
+  {
+   "svg": "frames/button-88x31/03-up-08.svg",
+   "ms": 40
+  },
+  {
+   "svg": "frames/button-88x31/04-phone.svg",
+   "ms": 2200
+  },
+  {
+   "svg": "frames/button-88x31/05-up-00.svg",
+   "ms": 40
+  },
+  {
+   "svg": "frames/button-88x31/05-up-01.svg",
+   "ms": 40
+  },
+  {
+   "svg": "frames/button-88x31/05-up-02.svg",
+   "ms": 40
+  },
+  {
+   "svg": "frames/button-88x31/05-up-03.svg",
+   "ms": 40
+  },
+  {
+   "svg": "frames/button-88x31/05-up-04.svg",
+   "ms": 40
+  },
+  {
+   "svg": "frames/button-88x31/05-up-05.svg",
+   "ms": 40
+  },
+  {
+   "svg": "frames/button-88x31/05-up-06.svg",
+   "ms": 40
+  },
+  {
+   "svg": "frames/button-88x31/05-up-07.svg",
+   "ms": 40
+  },
+  {
+   "svg": "frames/button-88x31/05-up-08.svg",
+   "ms": 40
+  },
+  {
+   "svg": "frames/button-88x31/06-shake-0.svg",
+   "ms": 160
+  },
+  {
+   "svg": "frames/button-88x31/06-shake-1.svg",
+   "ms": 160
+  },
+  {
+   "svg": "frames/button-88x31/06-shake-2.svg",
+   "ms": 160
+  },
+  {
+   "svg": "frames/button-88x31/06-shake-3.svg",
+   "ms": 160
+  },
+  {
+   "svg": "frames/button-88x31/06-shake-4.svg",
+   "ms": 160
+  },
+  {
+   "svg": "frames/button-88x31/06-shake-5.svg",
+   "ms": 160
+  },
+  {
+   "svg": "frames/button-88x31/06-shake-6.svg",
+   "ms": 160
+  },
+  {
+   "svg": "frames/button-88x31/06-shake-7.svg",
+   "ms": 160
+  },
+  {
+   "svg": "frames/button-88x31/07-connect.svg",
+   "ms": 2200
+  },
+  {
+   "svg": "frames/button-88x31/08-loop-00.svg",
+   "ms": 40
+  },
+  {
+   "svg": "frames/button-88x31/08-loop-01.svg",
+   "ms": 40
+  },
+  {
+   "svg": "frames/button-88x31/08-loop-02.svg",
+   "ms": 40
+  },
+  {
+   "svg": "frames/button-88x31/08-loop-03.svg",
+   "ms": 40
+  },
+  {
+   "svg": "frames/button-88x31/08-loop-04.svg",
+   "ms": 40
+  },
+  {
+   "svg": "frames/button-88x31/08-loop-05.svg",
+   "ms": 40
+  },
+  {
+   "svg": "frames/button-88x31/08-loop-06.svg",
+   "ms": 40
+  },
+  {
+   "svg": "frames/button-88x31/08-loop-07.svg",
+   "ms": 40
+  },
+  {
+   "svg": "frames/button-88x31/08-loop-08.svg",
+   "ms": 40
+  },
+  {
+   "svg": "frames/button-88x31/08-loop-09.svg",
+   "ms": 40
+  },
+  {
+   "svg": "frames/button-88x31/08-loop-10.svg",
+   "ms": 40
+  }
+ ],
+ "button-88x31-backup": [
+  {
+   "svg": "frames/button-88x31-backup/00-logo.svg",
+   "ms": 2400
+  },
+  {
+   "svg": "frames/button-88x31-backup/01-up-00.svg",
+   "ms": 40
+  },
+  {
+   "svg": "frames/button-88x31-backup/01-up-01.svg",
+   "ms": 40
+  },
+  {
+   "svg": "frames/button-88x31-backup/01-up-02.svg",
+   "ms": 40
+  },
+  {
+   "svg": "frames/button-88x31-backup/01-up-03.svg",
+   "ms": 40
+  },
+  {
+   "svg": "frames/button-88x31-backup/01-up-04.svg",
+   "ms": 40
+  },
+  {
+   "svg": "frames/button-88x31-backup/01-up-05.svg",
+   "ms": 40
+  },
+  {
+   "svg": "frames/button-88x31-backup/01-up-06.svg",
+   "ms": 40
+  },
+  {
+   "svg": "frames/button-88x31-backup/01-up-07.svg",
+   "ms": 40
+  },
+  {
+   "svg": "frames/button-88x31-backup/01-up-08.svg",
+   "ms": 40
+  },
+  {
+   "svg": "frames/button-88x31-backup/01-up-09.svg",
+   "ms": 40
+  },
+  {
+   "svg": "frames/button-88x31-backup/01-up-10.svg",
+   "ms": 40
+  },
+  {
+   "svg": "frames/button-88x31-backup/02-pills.svg",
+   "ms": 1800
+  },
+  {
+   "svg": "frames/button-88x31-backup/03-up-00.svg",
+   "ms": 40
+  },
+  {
+   "svg": "frames/button-88x31-backup/03-up-01.svg",
+   "ms": 40
+  },
+  {
+   "svg": "frames/button-88x31-backup/03-up-02.svg",
+   "ms": 40
+  },
+  {
+   "svg": "frames/button-88x31-backup/03-up-03.svg",
+   "ms": 40
+  },
+  {
+   "svg": "frames/button-88x31-backup/03-up-04.svg",
+   "ms": 40
+  },
+  {
+   "svg": "frames/button-88x31-backup/03-up-05.svg",
+   "ms": 40
+  },
+  {
+   "svg": "frames/button-88x31-backup/03-up-06.svg",
+   "ms": 40
+  },
+  {
+   "svg": "frames/button-88x31-backup/03-up-07.svg",
+   "ms": 40
+  },
+  {
+   "svg": "frames/button-88x31-backup/03-up-08.svg",
+   "ms": 40
+  },
+  {
+   "svg": "frames/button-88x31-backup/04-phone.svg",
+   "ms": 2200
+  },
+  {
+   "svg": "frames/button-88x31-backup/05-up-00.svg",
+   "ms": 40
+  },
+  {
+   "svg": "frames/button-88x31-backup/05-up-01.svg",
+   "ms": 40
+  },
+  {
+   "svg": "frames/button-88x31-backup/05-up-02.svg",
+   "ms": 40
+  },
+  {
+   "svg": "frames/button-88x31-backup/05-up-03.svg",
+   "ms": 40
+  },
+  {
+   "svg": "frames/button-88x31-backup/05-up-04.svg",
+   "ms": 40
+  },
+  {
+   "svg": "frames/button-88x31-backup/05-up-05.svg",
+   "ms": 40
+  },
+  {
+   "svg": "frames/button-88x31-backup/05-up-06.svg",
+   "ms": 40
+  },
+  {
+   "svg": "frames/button-88x31-backup/05-up-07.svg",
+   "ms": 40
+  },
+  {
+   "svg": "frames/button-88x31-backup/05-up-08.svg",
+   "ms": 40
+  },
+  {
+   "svg": "frames/button-88x31-backup/06-shake-0.svg",
+   "ms": 160
+  },
+  {
+   "svg": "frames/button-88x31-backup/06-shake-1.svg",
+   "ms": 160
+  },
+  {
+   "svg": "frames/button-88x31-backup/06-shake-2.svg",
+   "ms": 160
+  },
+  {
+   "svg": "frames/button-88x31-backup/06-shake-3.svg",
+   "ms": 160
+  },
+  {
+   "svg": "frames/button-88x31-backup/06-shake-4.svg",
+   "ms": 160
+  },
+  {
+   "svg": "frames/button-88x31-backup/06-shake-5.svg",
+   "ms": 160
+  },
+  {
+   "svg": "frames/button-88x31-backup/06-shake-6.svg",
+   "ms": 160
+  },
+  {
+   "svg": "frames/button-88x31-backup/06-shake-7.svg",
+   "ms": 160
+  },
+  {
+   "svg": "frames/button-88x31-backup/07-connect.svg",
+   "ms": 2200
+  },
+  {
+   "svg": "frames/button-88x31-backup/08-loop-00.svg",
+   "ms": 40
+  },
+  {
+   "svg": "frames/button-88x31-backup/08-loop-01.svg",
+   "ms": 40
+  },
+  {
+   "svg": "frames/button-88x31-backup/08-loop-02.svg",
+   "ms": 40
+  },
+  {
+   "svg": "frames/button-88x31-backup/08-loop-03.svg",
+   "ms": 40
+  },
+  {
+   "svg": "frames/button-88x31-backup/08-loop-04.svg",
+   "ms": 40
+  },
+  {
+   "svg": "frames/button-88x31-backup/08-loop-05.svg",
+   "ms": 40
+  },
+  {
+   "svg": "frames/button-88x31-backup/08-loop-06.svg",
+   "ms": 40
+  },
+  {
+   "svg": "frames/button-88x31-backup/08-loop-07.svg",
+   "ms": 40
+  },
+  {
+   "svg": "frames/button-88x31-backup/08-loop-08.svg",
+   "ms": 40
+  },
+  {
+   "svg": "frames/button-88x31-backup/08-loop-09.svg",
+   "ms": 40
+  },
+  {
+   "svg": "frames/button-88x31-backup/08-loop-10.svg",
+   "ms": 40
+  }
+ ]
+}

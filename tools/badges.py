@@ -32,7 +32,8 @@ SKY = "#8ec8ff"
 BRICK = "#e0634f"
 BAR_COLS = [TANGERINE, PEACH, ORCHID, PERIWINKLE, SKY, SAND, BRICK]
 
-PHONE = "+1-858-3EX-WARP"
+PHONE = "+1-858-3EX-WARP"          # the main line, +1-858-339-9277
+PHONE_BACKUP = "+1-424-HEY-WARP"   # the backup line, +1-424-439-9277
 RAW = "https://raw.githubusercontent.com/warp11-net/brand/main/badges"
 
 
@@ -114,6 +115,7 @@ BADGES = {
     "warp11": [(".NET", SKY)],
     "powered-by-dmodem": [("POWERED BY D-MODEM", SKY)],
     "dial-in": [("DIAL " + PHONE, PEACH)],
+    "dial-in-backup": [("BACKUP " + PHONE_BACKUP, PEACH)],
     "telnet": [("TELNET WARP11.NET", PERIWINKLE)],
     "node-online": [("NODE 01 ONLINE", SKY)],
 }
@@ -236,14 +238,15 @@ STOP_LOGO, STOP_PILLS = 0, TAPE_PILLS - 11
 STOP_PHONE, STOP_CONNECT, STOP_LOOP = TAPE_PHONE - 21, TAPE_CONNECT - 21, TAPE_LOOP - 6
 
 
-def tape_frame(scroll, connect="CONNECTING", fill_to=None):
+def tape_frame(scroll, connect="CONNECTING", fill_to=None, phone=PHONE):
     """Returns the body of one animated frame: the tape scrolled up by `scroll` px, in the window.
 
     `connect` is the text of the connect line. `fill_to` clips the bottom bar row (the connect progress).
+    `phone` is the phone number on the third stop.
     """
     layout = "CONNECTING..." if connect.startswith("CONNECTING") else None
     tape = "\n".join([logo_row(6), pills_row(TAPE_PILLS),
-                      line_row(TAPE_PHONE, PHONE, SAND, LINE_CAP, 84),
+                      line_row(TAPE_PHONE, phone, SAND, LINE_CAP, 84),
                       line_row(TAPE_CONNECT, connect, PERIWINKLE, LINE_CAP, 84, layout),
                       logo_row(TAPE_LOOP)])
     return (f'<defs><clipPath id="win"><rect x="0" y="{WIN_Y}" width="{BW}" height="{WIN_H}"/></clipPath></defs>\n'
@@ -251,33 +254,37 @@ def tape_frame(scroll, connect="CONNECTING", fill_to=None):
             f'{tape}\n</g></g>')
 
 
-def scroll_frames(stem, start, end, connect="CONNECTING", step=2, ms=40):
+def scroll_frames(stem, start, end, connect="CONNECTING", phone=PHONE, step=2, ms=40):
     """Returns the frames that scroll the tape from `start` to `end` px, `step` px each."""
-    return [(f"{stem}-{i:02d}", tape_frame(min(end, start + step * (i + 1)), connect), ms)
+    return [(f"{stem}-{i:02d}", tape_frame(min(end, start + step * (i + 1)), connect, phone=phone), ms)
             for i in range((end - start + step - 1) // step)]
 
 
 # The animated button: (file stem, svg body, delay in ms). render_badges.js makes the GIF.
-def gif_frames():
-    """Returns the frames of the animated button.
+def gif_frames(phone=PHONE):
+    """Returns the frames of the animated button that shows the phone number `phone`.
 
     Sequence: the logo; scroll up to the DIAL-UP, TELNET and SSH pills; scroll up to the phone
     number; scroll up to the connect line, where the bottom bars fill while it connects; then
     scroll up to the second logo row, which looks the same as the first frame, so the loop is seamless.
     """
-    f = [("00-logo", tape_frame(STOP_LOGO), 2400)]
-    f += scroll_frames("01-up", STOP_LOGO, STOP_PILLS)
-    f.append(("02-pills", tape_frame(STOP_PILLS), 1800))
-    f += scroll_frames("03-up", STOP_PILLS, STOP_PHONE)
-    f.append(("04-phone", tape_frame(STOP_PHONE), 2200))
-    f += scroll_frames("05-up", STOP_PHONE, STOP_CONNECT)
+    f = [("00-logo", tape_frame(STOP_LOGO, phone=phone), 2400)]
+    f += scroll_frames("01-up", STOP_LOGO, STOP_PILLS, phone=phone)
+    f.append(("02-pills", tape_frame(STOP_PILLS, phone=phone), 1800))
+    f += scroll_frames("03-up", STOP_PILLS, STOP_PHONE, phone=phone)
+    f.append(("04-phone", tape_frame(STOP_PHONE, phone=phone), 2200))
+    f += scroll_frames("05-up", STOP_PHONE, STOP_CONNECT, phone=phone)
     for i in range(8):
         f.append((f"06-shake-{i}", tape_frame(STOP_CONNECT, "CONNECTING" + "." * (i % 4),
-                                              fill_to=2 + round(84 * (i + 1) / 8)), 160))
-    f.append(("07-connect", tape_frame(STOP_CONNECT, "CONNECT 33600", fill_to=86), 2200))
+                                              fill_to=2 + round(84 * (i + 1) / 8), phone=phone), 160))
+    f.append(("07-connect", tape_frame(STOP_CONNECT, "CONNECT 33600", fill_to=86, phone=phone), 2200))
     # the last scroll stops one step short: the first frame is the end position
-    f += scroll_frames("08-loop", STOP_CONNECT, STOP_LOOP, "CONNECT 33600")[:-1]
+    f += scroll_frames("08-loop", STOP_CONNECT, STOP_LOOP, "CONNECT 33600", phone)[:-1]
     return f
+
+
+# The animated GIFs: file name (in gif/) -> the phone number it shows.
+GIFS = {"button-88x31": PHONE, "button-88x31-backup": PHONE_BACKUP}
 
 
 # ---- shields.io snippet
@@ -315,7 +322,9 @@ def snippets():
           f'<a href="https://warp11.net"><img src="{RAW}/png/button-88x31.png" width="88" height="31" '
           'alt="warp11.net"></a>',
           f'<a href="https://warp11.net"><img src="{RAW}/gif/button-88x31.gif" width="88" height="31" '
-          'alt="warp11.net: dial in"></a>', "```", ""]
+          'alt="warp11.net: dial in"></a>',
+          f'<a href="https://warp11.net"><img src="{RAW}/gif/button-88x31-backup.gif" width="88" height="31" '
+          'alt="warp11.net: backup line"></a>', "```", ""]
     return "\n".join(o)
 
 
@@ -326,11 +335,15 @@ def main():
         write(f"svg/badge-{name}.svg", svg(w, BADGE_H, body, bg=None, title=badge_title(name)))
     write("svg/button-88x31.svg", svg(BW, BH, button_logo(), title="warp11.net"))
     write("svg/button-88x31-dial.svg", svg(BW, BH, button_dial(), title="warp11.net: dial " + PHONE))
-    frames = []
-    for stem, body, ms in gif_frames():
-        write(f"frames/{stem}.svg", svg(BW, BH, body))
-        frames.append({"svg": f"frames/{stem}.svg", "ms": ms})
-    write("frames/frames.json", json.dumps(frames, indent=1) + "\n")
+    write("svg/button-88x31-dial-backup.svg", svg(BW, BH, button_dial(PHONE_BACKUP),
+                                                  title="warp11.net: backup line " + PHONE_BACKUP))
+    gifs = {}
+    for gif, phone in GIFS.items():
+        gifs[gif] = []
+        for stem, body, ms in gif_frames(phone):
+            write(f"frames/{gif}/{stem}.svg", svg(BW, BH, body))
+            gifs[gif].append({"svg": f"frames/{gif}/{stem}.svg", "ms": ms})
+    write("frames/frames.json", json.dumps(gifs, indent=1) + "\n")
     write("SNIPPETS.md", snippets())
 
 
