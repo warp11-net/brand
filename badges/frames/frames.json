@@ -1,0 +1,46 @@
+[
+ {
+  "svg": "frames/00-logo.svg",
+  "ms": 2600
+ },
+ {
+  "svg": "frames/01-dial.svg",
+  "ms": 2200
+ },
+ {
+  "svg": "frames/02-shake.svg",
+  "ms": 140
+ },
+ {
+  "svg": "frames/03-shake.svg",
+  "ms": 140
+ },
+ {
+  "svg": "frames/04-shake.svg",
+  "ms": 140
+ },
+ {
+  "svg": "frames/05-shake.svg",
+  "ms": 140
+ },
+ {
+  "svg": "frames/06-shake.svg",
+  "ms": 140
+ },
+ {
+  "svg": "frames/07-shake.svg",
+  "ms": 140
+ },
+ {
+  "svg": "frames/08-shake.svg",
+  "ms": 140
+ },
+ {
+  "svg": "frames/09-shake.svg",
+  "ms": 140
+ },
+ {
+  "svg": "frames/10-connect.svg",
+  "ms": 1400
+ }
+]
