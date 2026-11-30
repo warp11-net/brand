@@ -180,47 +180,86 @@ def frame_bars(fill_to=None):
     return bars(2, 2, 84, 2, BAR_COLS) + "\n" + bars(2, 27, 84, 2, BAR_COLS[::-1], fill_to)
 
 
+def logo_row(y):
+    """Returns the primary logo as a 19 px row with its top at `y`: WARP, 11 and .NET."""
+    h = 19
+    return "\n".join([
+        block(2, y, 38, h, TANGERINE, left=True), text(37, y + h - 2, 12, "WARP", SPACE, "end"),
+        block(42, y, 19, h, ORCHID), text(58, y + h - 2, 12, "11", SPACE, "end"),
+        block(63, y, 23, 9, SKY, right=True), text(81, y + 7, 6, ".NET", SPACE, "end"),
+        block(63, y + 11, 11, 8, PEACH), block(76, y + 11, 10, 8, BRICK, right=True)])
+
+
+def pills_row(y):
+    """Returns the services row (DIAL-UP, TELNET, SSH) as 9 px pills with their top at `y`."""
+    h = 9
+    return "\n".join([
+        block(2, y, 30, h, TANGERINE, left=True), text(29, y + h - 2, 6, "DIAL-UP", SPACE, "end"),
+        block(34, y, 28, h, ORCHID), text(59, y + h - 2, 6, "TELNET", SPACE, "end"),
+        block(64, y, 22, h, SKY, right=True), text(81, y + h - 2, 6, "SSH", SPACE, "end")])
+
+
+def line_row(baseline, s, colour):
+    """Returns one centred line of 8 px capitals on the whole-pixel `baseline`, fitted to 82 px."""
+    # whole-pixel capitals on a whole-pixel baseline keep the small text crisp
+    ls = 0.08
+    while text_width(s, 8, ls) > 82:
+        ls -= 0.01
+    return text(44, baseline, 8, s, colour, "middle", ls=ls)
+
+
 def button_logo():
     """Returns the body of the main button: the primary logo between two bar rows."""
-    y, h = 6, 19
-    o = [frame_bars()]
-    o.append(block(2, y, 38, h, TANGERINE, left=True))
-    o.append(text(37, y + h - 2, 12, "WARP", SPACE, "end"))
-    o.append(block(42, y, 19, h, ORCHID))
-    o.append(text(58, y + h - 2, 12, "11", SPACE, "end"))
-    o.append(block(63, y, 23, 9, SKY, right=True))
-    o.append(text(81, y + 7, 6, ".NET", SPACE, "end"))
-    o.append(block(63, y + 11, 11, 8, PEACH))
-    o.append(block(76, y + 11, 10, 8, BRICK, right=True))
-    return "\n".join(o)
+    return frame_bars() + "\n" + logo_row(6)
 
 
 def button_dial(line2=PHONE, colour=SAND, fill_to=None):
     """Returns the body of the dial-in button: services on top, the phone line under them."""
-    y, h = 6, 9
-    o = [frame_bars(fill_to)]
-    o.append(block(2, y, 30, h, TANGERINE, left=True))
-    o.append(text(29, y + h - 2, 6, "DIAL-UP", SPACE, "end"))
-    o.append(block(34, y, 28, h, ORCHID))
-    o.append(text(59, y + h - 2, 6, "TELNET", SPACE, "end"))
-    o.append(block(64, y, 22, h, SKY, right=True))
-    o.append(text(81, y + h - 2, 6, "SSH", SPACE, "end"))
-    # whole-pixel capitals on a whole-pixel baseline keep the small text crisp
-    ls = 0.08
-    while text_width(line2, 8, ls) > 82:
-        ls -= 0.01
-    o.append(text(44, 24, 8, line2, colour, "middle", ls=ls))
-    return "\n".join(o)
+    return frame_bars(fill_to) + "\n" + pills_row(6) + "\n" + line_row(24, line2, colour)
+
+
+# The animated button is a tape that scrolls up in a window between the two bar rows.
+# Tape positions are in px at scroll 0. Each stop shows one part of the tape.
+WIN_Y, WIN_H = 5, 21          # the window between the bar rows
+TAPE_PILLS = 33               # top of the services row
+TAPE_PHONE = 59               # baseline of the phone line; the connect line is 10 px under it
+STOP_LOGO, STOP_PILLS, STOP_PHONE = 0, TAPE_PILLS - 11, TAPE_PHONE - 14
+
+
+def tape_frame(scroll, connect="CONNECTING", fill_to=None):
+    """Returns the body of one animated frame: the tape scrolled up by `scroll` px, in the window.
+
+    `connect` is the text of the last line. `fill_to` clips the bottom bar row (the connect progress).
+    """
+    tape = "\n".join([logo_row(6), pills_row(TAPE_PILLS), line_row(TAPE_PHONE, PHONE, SAND),
+                      line_row(TAPE_PHONE + 10, connect, PERIWINKLE)])
+    return (f'<defs><clipPath id="win"><rect x="0" y="{WIN_Y}" width="{BW}" height="{WIN_H}"/></clipPath></defs>\n'
+            f'{frame_bars(fill_to)}\n<g clip-path="url(#win)"><g transform="translate(0 {-scroll})">\n'
+            f'{tape}\n</g></g>')
+
+
+def scroll_frames(stem, start, end, connect="CONNECTING", step=2, ms=40):
+    """Returns the frames that scroll the tape from `start` to `end` px, `step` px each."""
+    return [(f"{stem}-{i:02d}", tape_frame(min(end, start + step * (i + 1)), connect), ms)
+            for i in range((end - start + step - 1) // step)]
 
 
 # The animated button: (file stem, svg body, delay in ms). render_badges.js makes the GIF.
 def gif_frames():
-    """Returns the frames of the animated button: logo, dial-in, then a connect handshake."""
-    f = [("00-logo", button_logo(), 2600), ("01-dial", button_dial(), 2200)]
+    """Returns the frames of the animated button.
+
+    Sequence: the logo; scroll up to the DIAL-UP, TELNET and SSH pills; scroll up to the phone
+    number and the connect line; then the bottom bars fill while it connects. The GIF loops.
+    """
+    f = [("00-logo", tape_frame(STOP_LOGO), 2400)]
+    f += scroll_frames("01-up", STOP_LOGO, STOP_PILLS)
+    f.append(("02-pills", tape_frame(STOP_PILLS), 1800))
+    f += scroll_frames("03-up", STOP_PILLS, STOP_PHONE)
+    f.append(("04-phone", tape_frame(STOP_PHONE), 1000))
     for i in range(8):
-        f.append((f"{2 + i:02d}-shake", button_dial("CONNECTING" + "." * (i % 4), PERIWINKLE,
-                                                     fill_to=2 + round(84 * (i + 1) / 8)), 140))
-    f.append(("10-connect", button_dial("CONNECT 33600", PERIWINKLE, fill_to=86), 1400))
+        f.append((f"05-shake-{i}", tape_frame(STOP_PHONE, "CONNECTING" + "." * (i % 4),
+                                              fill_to=2 + round(84 * (i + 1) / 8)), 160))
+    f.append(("06-connect", tape_frame(STOP_PHONE, "CONNECT 33600", fill_to=86), 2200))
     return f
 
 
